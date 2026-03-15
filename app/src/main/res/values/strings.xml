@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Hello World</string>
+    <string name="hello_world">Hello World</string>
+    <string name="header_text">Header Text</string>
+    <string name="body_text">Body Text</string>
+    <string name="footer_text">Footer Text</string>
+</resources>
