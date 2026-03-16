@@ -8,6 +8,8 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.commit
+import android.util.Log
 
 /**
  * Fragment = a piece of UI with its own layout and logic.
@@ -30,12 +32,20 @@ class LoginFragment : Fragment() {
         val passwordInput = view.findViewById<EditText>(R.id.password)
 
         view.findViewById<Button>(R.id.btn_login).setOnClickListener {
+            
             val email = emailInput.text.toString().trim()
             val password = passwordInput.text.toString().trim()
 
-            // Basic validation
+            
+            Log.d("LoginFragment", "email: $email")
+            Log.d("LoginFragment", "password: $password")
+
             if (email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(requireContext(), "Please fill in all fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if (email != "admin" || password != "admin") {
+                Toast.makeText(requireContext(), "Invalid email or password", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
